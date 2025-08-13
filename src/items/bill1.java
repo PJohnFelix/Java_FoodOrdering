@@ -1,0 +1,296 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package items;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.JTable;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.JFrame;
+import javax.swing.JScrollPane;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
+import javax.swing.table.TableColumnModel;
+import javax.swing.table.TableModel;
+public class bill1 extends javax.swing.JFrame {
+
+    private final JTable table;
+
+    public bill1() {
+        initComponents();
+        table = new JTable();
+        jScrollPane1.setViewportView(table);
+        add(jScrollPane1);
+        displayTableData();
+    }
+private void displayTableData() {
+   try {
+    // Replace these values with your actual database details
+    String url = "jdbc:mysql://localhost:3306/user";
+    String user = "root";
+    String password = "John@2005";
+    int totalAmount = 0;
+
+    // Load the JDBC driver
+    Class.forName("com.mysql.cj.jdbc.Driver");
+
+    // Establish the database connection
+    try (Connection connection = DriverManager.getConnection(url, user, password)) {
+        String query = "SELECT item, quantity, amount FROM whiterice";
+        try (PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            // Create DefaultTableModel to hold data for JTable
+            DefaultTableModel model = new DefaultTableModel();
+            table.setModel(model);
+
+            // Retrieve column names
+            for (int i = 1; i <= resultSet.getMetaData().getColumnCount(); i++) {
+                model.addColumn(resultSet.getMetaData().getColumnName(i));
+            }
+
+            // Retrieve data from the result set
+            while (resultSet.next()) {
+                Object[] rowData = new Object[4];
+                rowData[0] = resultSet.getString("item");
+                rowData[1] = resultSet.getInt("quantity");
+                double amount = resultSet.getDouble("amount");
+                rowData[2] = amount;
+                rowData[3] = false;
+
+                totalAmount += amount; // Accumulate total amount
+                model.addRow(rowData);
+            }
+
+            // Display total amount in a separate row
+            Object[] totalRow = {"Total Amount", "", totalAmount, false};
+            model.addRow(totalRow);
+
+            // Update the value in your AMOUNT field
+            // Update the value in your AMOUNT field
+String billamount = Integer.toString(totalAmount);
+totalamount123.setText(billamount);
+
+        }
+    }
+
+} catch (ClassNotFoundException | SQLException ex) {
+    ex.printStackTrace();
+    // Handle exceptions more gracefully in a production environment
+}
+}
+    /* private void displayTableData() {
+    try {
+    // Replace these values with your actual database details
+    String url = "jdbc:mysql://localhost:3306/your_database";
+    String user = "root";
+    String password = "John@2005";
+    // Load the JDBC driver
+    Class.forName("com.mysql.cj.jdbc.Driver");
+    // Establish the database connection
+    try (Connection connection = DriverManager.getConnection(url, user, password)) {
+    String query = "SELECT * FROM whiterice";
+    try (PreparedStatement statement = connection.prepareStatement(query);
+    ResultSet resultSet = statement.executeQuery()) {
+    // Create DefaultTableModel to hold data for JTable
+    DefaultTableModel model = new DefaultTableModel();
+    table.setModel(model);
+    // Retrieve column names
+    int columnCount = resultSet.getMetaData().getColumnCount();
+    for (int i = 1; i <= columnCount; i++) {
+    model.addColumn(resultSet.getMetaData().getColumnName(i));
+    }
+    // Retrieve data from the result set
+    while (resultSet.next()) {
+    Object[] rowData = new Object[columnCount];
+    for (int i = 1; i <= columnCount; i++) {
+    rowData[i - 1] = resultSet.getObject(i);
+    }
+    model.addRow(rowData);
+    }
+    }
+    }
+    } catch (ClassNotFoundException | SQLException ex) {
+    ex.printStackTrace();
+    // Handle exceptions more gracefully in a production environment
+    }
+    }
+    // ... (rest of the generated code)
+    // Method to add data to the table
+    // ... (rest of the generated code)
+     *
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    // </editor-fold>
+@SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPanel1 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        totalamount123 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        modelbill = new javax.swing.JTable();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setAlwaysOnTop(true);
+        setBackground(new java.awt.Color(255, 255, 255));
+        setLocation(new java.awt.Point(400, 50));
+        setUndecorated(true);
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI Semibold", 0, 24)); // NOI18N
+        jLabel2.setText("TOTAL BILL");
+
+        totalamount123.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+
+        modelbill.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "S.NO", "Items", "Quantity", "Price", "todelete"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Boolean.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        modelbill.setColumnSelectionAllowed(true);
+        jScrollPane1.setViewportView(modelbill);
+        modelbill.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
+        if (modelbill.getColumnModel().getColumnCount() > 0) {
+            modelbill.getColumnModel().getColumn(0).setResizable(false);
+            modelbill.getColumnModel().getColumn(1).setResizable(false);
+            modelbill.getColumnModel().getColumn(2).setResizable(false);
+            modelbill.getColumnModel().getColumn(3).setResizable(false);
+            modelbill.getColumnModel().getColumn(4).setResizable(false);
+        }
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(34, 34, 34)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1018, Short.MAX_VALUE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(totalamount123, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(1531, 1531, 1531))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(totalamount123, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(64, 64, 64))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    /**
+     * @param args the command line arguments
+     */
+ public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(bill1.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(bill1.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(bill1.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(bill1.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+//AMOUNT.setText(String.valueOf(totalAmount));
+        /* Create and display the form */
+          java.awt.EventQueue.invokeLater(() -> {
+            new bill1().setVisible(true);
+        });}
+    
+
+    // Variables declaration - do not modify                     
+  //  private javax.swing.JScrollPane jScrollPane1;
+    // End of variables declaration                   
+
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable modelbill;
+    private javax.swing.JLabel totalamount123;
+    // End of variables declaration//GEN-END:variables
+
+////    private void initComponents() {
+//        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+  //  }
+}
